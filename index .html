@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Free Bot</title>
+<style>
+body { font-family: Arial; background:#2f3136; color:#fff; text-align:center; }
+button { padding:10px 20px; margin:5px; background:#7289da; color:#fff; border:none; border-radius:5px; cursor:pointer; }
+button:hover { background:#5b6eae; }
+textarea { width:80%; height:300px; background:#1c1e21; color:#fff; padding:10px; border:none; border-radius:5px; margin-top:20px; resize:none; }
+input { margin:10px 0; }
+</style>
+</head>
+<body>
+<h1>Dashboard Free Bot</h1>
+
+<form method="post" action="/launch">
+    <button type="submit">Lancer le bot</button>
+</form>
+
+<form method="post" action="/stop">
+    <button type="submit">Arrêter le bot</button>
+</form>
+
+<h2>Uploader un script Python</h2>
+<form method="post" action="/upload" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".py" required>
+    <button type="submit">Uploader main.py</button>
+</form>
+
+<h2>Uploader requirements.txt</h2>
+<form method="post" action="/requirements" enctype="multipart/form-data">
+    <input type="file" name="reqfile" accept=".txt" required>
+    <button type="submit">Installer les dépendances</button>
+</form>
+
+<h2>Logs du bot</h2>
+<textarea readonly>
+{% for line in logs %}
+{{ line }}
+{% endfor %}
+</textarea>
+
+<p>Status : {% if bot_running %}En ligne ✅{% else %}Arrêté ❌{% endif %}</p>
+
+</body>
+</html>
